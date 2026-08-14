@@ -1,0 +1,299 @@
+{
+  "rows": 4369,
+  "columns": 39,
+  "missing_values_total": 703,
+  "rows_with_missing": 251,
+  "duplicate_timestamps": 0,
+  "infinite_values": 0,
+  "start_timestamp": "2019-12-01 00:00:00",
+  "end_timestamp": "2020-05-31 00:00:00",
+  "known_anomalies": 35,
+  "normal_records": 4334,
+  "anomaly_rate_percent": 0.8,
+  "feature_ranges": {
+    "demand": {
+      "min": 156.888715206424,
+      "max": 496.4845443478,
+      "mean": 352.52899141482294,
+      "std": 63.481721202584204,
+      "missing": 24
+    },
+    "grid1-load": {
+      "min": 199.86566,
+      "max": 604.476,
+      "mean": 412.0871610402762,
+      "std": 73.96427479263548,
+      "missing": 24
+    },
+    "grid1-loss": {
+      "min": 0.725427,
+      "max": 42.5881,
+      "mean": 22.446833018915804,
+      "std": 6.521043896725352,
+      "missing": 34
+    },
+    "grid1-loss-prophet-daily": {
+      "min": -4.86253,
+      "max": 2.56343,
+      "mean": -0.001011019102416565,
+      "std": 2.623247573412642,
+      "missing": 24
+    },
+    "grid1-loss-prophet-pred": {
+      "min": 8.67946,
+      "max": 38.786,
+      "mean": 23.00631029228999,
+      "std": 5.70138306801255,
+      "missing": 24
+    },
+    "grid1-loss-prophet-trend": {
+      "min": 5.10684,
+      "max": 34.5922,
+      "mean": 19.32526823935558,
+      "std": 6.356047074745039,
+      "missing": 24
+    },
+    "grid1-loss-prophet-weekly": {
+      "min": -2.64602,
+      "max": 1.22604,
+      "mean": 0.009770537384349829,
+      "std": 1.2396732009074751,
+      "missing": 24
+    },
+    "grid1-loss-prophet-yearly": {
+      "min": -9.33975,
+      "max": 25.286,
+      "mean": 3.672282982355351,
+      "std": 8.890790864306442,
+      "missing": 24
+    },
+    "grid1-temp": {
+      "min": 264.55,
+      "max": 294.95,
+      "mean": 275.6783585511233,
+      "std": 3.994331630546267,
+      "missing": 7
+    },
+    "grid2-load": {
+      "min": 42.9129,
+      "max": 317.267,
+      "mean": 170.24334734066744,
+      "std": 37.438241307391046,
+      "missing": 24
+    },
+    "grid2-loss": {
+      "min": 2.95699,
+      "max": 20.5557,
+      "mean": 12.880448913901137,
+      "std": 2.8051521958391734,
+      "missing": 60
+    },
+    "grid2-loss-prophet-daily": {
+      "min": -0.964875,
+      "max": 0.559354,
+      "mean": -0.00019895505178365954,
+      "std": 0.48753424566708853,
+      "missing": 24
+    },
+    "grid2-loss-prophet-pred": {
+      "min": 2.87357,
+      "max": 23.9358,
+      "mean": 15.738913302646719,
+      "std": 3.967015176639839,
+      "missing": 24
+    },
+    "grid2-loss-prophet-trend": {
+      "min": -17.5787,
+      "max": 36.3287,
+      "mean": 18.07033410817031,
+      "std": 10.136134841854567,
+      "missing": 24
+    },
+    "grid2-loss-prophet-weekly": {
+      "min": -0.676286,
+      "max": 0.404613,
+      "mean": -0.003314260497123127,
+      "std": 0.31023250337884334,
+      "missing": 24
+    },
+    "grid2-loss-prophet-yearly": {
+      "min": -21.6466,
+      "max": 31.1164,
+      "mean": -2.327907920989643,
+      "std": 10.759358935393262,
+      "missing": 24
+    },
+    "grid2_1-temp": {
+      "min": 254.733505249023,
+      "max": 293.135131835938,
+      "mean": 271.15509735452144,
+      "std": 5.092132016900389,
+      "missing": 0
+    },
+    "grid2_2-temp": {
+      "min": 259.850036621094,
+      "max": 293.630920410156,
+      "mean": 274.7668740007077,
+      "std": 4.271833452673254,
+      "missing": 0
+    },
+    "grid3-load": {
+      "min": 8.043700000000015,
+      "max": 19.9188,
+      "mean": 14.072338873370578,
+      "std": 1.8294603265355163,
+      "missing": 73
+    },
+    "grid3-loss": {
+      "min": 0.130867,
+      "max": 2.6162,
+      "mean": 1.1824006661211128,
+      "std": 0.35040328863197034,
+      "missing": 92
+    },
+    "grid3-loss-prophet-daily": {
+      "min": -0.0528072,
+      "max": 0.0331651,
+      "mean": -7.235958517495338e-06,
+      "std": 0.025323964726070517,
+      "missing": 25
+    },
+    "grid3-loss-prophet-pred": {
+      "min": 0.546835,
+      "max": 2.09143,
+      "mean": 1.180552766344383,
+      "std": 0.3702135999681188,
+      "missing": 25
+    },
+    "grid3-loss-prophet-trend": {
+      "min": 0.763893,
+      "max": 1.75845,
+      "mean": 1.2156199514272559,
+      "std": 0.2109258411559954,
+      "missing": 25
+    },
+    "grid3-loss-prophet-weekly": {
+      "min": -0.0148288,
+      "max": 0.0162903,
+      "mean": -2.2455454322744066e-05,
+      "std": 0.006969304273156404,
+      "missing": 25
+    },
+    "grid3-loss-prophet-yearly": {
+      "min": -0.397662,
+      "max": 0.473832,
+      "mean": -0.035037468413581956,
+      "std": 0.24817295278027146,
+      "missing": 25
+    },
+    "grid3-temp": {
+      "min": 263.347442626953,
+      "max": 291.574035644531,
+      "mean": 273.99035963283126,
+      "std": 3.5808524839419626,
+      "missing": 0
+    },
+    "season_x": {
+      "min": -1.8369701987210294e-16,
+      "max": 1.0,
+      "mean": 0.4998855573357748,
+      "std": 0.5000572180582065,
+      "missing": 0
+    },
+    "season_y": {
+      "min": -1.0,
+      "max": 1.0,
+      "mean": 0.28038452735179675,
+      "std": 0.649303824492409,
+      "missing": 0
+    },
+    "month_x": {
+      "min": -0.4999999999999998,
+      "max": 1.0,
+      "mean": 0.4583603985922618,
+      "std": 0.5397115037745643,
+      "missing": 0
+    },
+    "month_y": {
+      "min": -0.5000000000000004,
+      "max": 1.0,
+      "mean": 0.44969723427425085,
+      "std": 0.5445403354032816,
+      "missing": 0
+    },
+    "week_x": {
+      "min": -0.7948544414133534,
+      "max": 1.0,
+      "mean": 0.354748629447172,
+      "std": 0.6081243976401175,
+      "missing": 0
+    },
+    "week_y": {
+      "min": -0.5680647467311559,
+      "max": 0.9995608365087943,
+      "mean": 0.5415004726493734,
+      "std": 0.459617625819476,
+      "missing": 0
+    },
+    "weekday_x": {
+      "min": -0.9009688679024191,
+      "max": 1.0,
+      "mean": 0.0001427076680839216,
+      "std": 0.7071696944692252,
+      "missing": 0
+    },
+    "weekday_y": {
+      "min": -0.9749279121818236,
+      "max": 0.9749279121818236,
+      "mean": -0.00017894975565760222,
+      "std": 0.7072057045533168,
+      "missing": 0
+    },
+    "holiday": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.05516136415655756,
+      "std": 0.2283210896350386,
+      "missing": 0
+    },
+    "hour_x": {
+      "min": -1.0,
+      "max": 1.0,
+      "mean": 0.00022888532845039103,
+      "std": 0.7072686090365176,
+      "missing": 0
+    },
+    "hour_y": {
+      "min": -1.0,
+      "max": 1.0,
+      "mean": -1.5450116707990277e-17,
+      "std": 0.7071067811865476,
+      "missing": 0
+    }
+  },
+  "missing_by_column": {
+    "demand": 24,
+    "grid1-load": 24,
+    "grid1-loss": 34,
+    "grid1-loss-prophet-daily": 24,
+    "grid1-loss-prophet-pred": 24,
+    "grid1-loss-prophet-trend": 24,
+    "grid1-loss-prophet-weekly": 24,
+    "grid1-loss-prophet-yearly": 24,
+    "grid1-temp": 7,
+    "grid2-load": 24,
+    "grid2-loss": 60,
+    "grid2-loss-prophet-daily": 24,
+    "grid2-loss-prophet-pred": 24,
+    "grid2-loss-prophet-trend": 24,
+    "grid2-loss-prophet-weekly": 24,
+    "grid2-loss-prophet-yearly": 24,
+    "grid3-load": 73,
+    "grid3-loss": 92,
+    "grid3-loss-prophet-daily": 25,
+    "grid3-loss-prophet-pred": 25,
+    "grid3-loss-prophet-trend": 25,
+    "grid3-loss-prophet-weekly": 25,
+    "grid3-loss-prophet-yearly": 25
+  }
+}
