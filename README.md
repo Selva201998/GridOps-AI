@@ -1,6 +1,6 @@
 # GridOps AI — Intelligent Grid Monitoring & Anomaly Detection
 
-An enterprise-grade **AI-Powered Electricity Grid Operations & Anomaly Detection Assistant** proof-of-concept created for **independent grid-operations demonstration**.
+An enterprise-grade **AI-Powered Electricity Grid Operations & Anomaly Detection Assistant** proof-of-concept developed as an independent grid-operations demonstration.
 
 This platform demonstrates how high-frequency energy time-series telemetry (grid load, line losses, ambient temperatures) can be validated, analyzed using unsupervised machine learning (**Isolation Forest**), exposed via structured REST APIs (**FastAPI**), and presented through an interactive B2B dashboard with grounded conversational AI (**Gemini 2.5 Flash**).
 
@@ -50,12 +50,12 @@ Programmatically inspect dataset completeness, missing value distributions (703 
 
 ---
 
-## 📄 Executive PDF Product Reports
+## 📄 Technical Product Reports
 
-Comprehensive 25-page technical and product reports complete with architecture diagrams, data pipelines, ML mathematical foundations, and demo scripts are available in the repository:
+The English and German Markdown reports contain the updated GridOps AI branding. Existing PDF/HTML exports are retained for reference but have **not yet been regenerated** and may still display previous branding internally. Use the Markdown versions for the latest text:
 
-- 🇬🇧 **English Product Report (PDF):** [`docs/GridOps_AI_Product_Report.pdf`](docs/GridOps_AI_Product_Report.pdf) | [`Markdown`](docs/GridOps_AI_Product_Report.md)
-- 🇩🇪 **German Product Report (PDF):** [`docs/GridOps_AI_Product_Report_DE.pdf`](docs/GridOps_AI_Product_Report_DE.pdf) | [`Markdown`](docs/GridOps_AI_Product_Report_DE.md)
+- 🇬🇧 **English Product Report:** [`docs/GridOps_AI_Product_Report.pdf`](docs/GridOps_AI_Product_Report.pdf) | [`Markdown`](docs/GridOps_AI_Product_Report.md)
+- 🇩🇪 **German Product Report:** [`docs/GridOps_AI_Product_Report_DE.pdf`](docs/GridOps_AI_Product_Report_DE.pdf) | [`Markdown`](docs/GridOps_AI_Product_Report_DE.md)
 
 ---
 
