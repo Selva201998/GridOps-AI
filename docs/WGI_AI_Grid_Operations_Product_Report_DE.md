@@ -1,11 +1,11 @@
-# WGI AI Grid Operations Intelligence
+# GridOps AI Intelligence
 ## Produkt- & Technischer Prototypen-Bericht
 
 **Untertitel:** KI-gestützte Stromnetz-Überwachung, Anomalieerkennung und konversationelle Analytik  
 **Status:** Prototyp • Nicht-Operational  
 **Datum:** 14. August 2026  
 **Version:** 1.0.0  
-**Autoren:** AI Solution Engineering Team (Inspiriert von Anwendungsfällen der WGI GmbH)  
+**Autoren:** AI Solution Engineering Team (Inspiriert von Anwendungsfällen der grid operations organizations)  
 **Technologie-Stack:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, FastAPI, scikit-learn, joblib, Pydantic, Gemini 2.5 Flash  
 
 ---
@@ -37,7 +37,7 @@
 18. [Beispielhafter Kunden-Anwendungsfall](#18-beispielhafter-kunden-anwendungsfall)
 19. [Mehrwert- & Wirtschaftlichkeitsanalyse](#19-mehrwert---wirtschaftlichkeitsanalyse)
 20. [Roadmap: Prototyp → Pilotprojekt → Serienproduktion](#20-roadmap-prototyp--pilotprojekt--serienproduktion)
-21. [Relevanz für WGI GmbH](#21-relevanz-fuer-wgi-gmbh)
+21. [Relevanz für grid operations organizations](#21-relevanz-fuer-grid-operations)
 22. [Empfohlene zukünftige Funktionen](#22-empfohlene-zukuenftige-funktionen)
 23. [Produkt-Positionierungserklärung](#23-produkt-positionierungserklaerung)
 24. [10-Minuten-Demonstrationsleitfaden](#24-10-minuten-demonstrationsleitfaden)
@@ -49,7 +49,7 @@
 
 Stromnetzbetreiber stehen vor der Herausforderung, stündlich riesige Mengen an zeitbasierten Telemetriedaten von Umspannwerken, Verteiltransformatoren und Smart-Grid-Messgeräten zu verarbeiten. Die manuelle Identifizierung von ungewöhnlichen Betriebsmustern—wie etwa uncharakteristische thermische Belastungen, lokale Netzverlustspitzen oder plötzliche Lastungleichgewichte—erfordert zeitintensive Datenanalysen. Traditionelle Schwellenwertsysteme führen häufig zu Alarmmüdigkeit oder übersehen komplexe, mehrdimensionale Zusammenhänge.
 
-Der **WGI AI Grid Operations Intelligence Prototyp** adressiert dieses Problem mit einer durchgängigen, KI-gestützten Netzüberwachungs- und Anomalieerkennungsplattform. Entwickelt primär für **Verteilnetzbetreiber (VNB)**, kombiniert das System unüberwachtes Maschinelles Lernen (**Isolation Forest**) zur automatischen Erkennung statistischer Ausreißer mit Googles **Gemini 2.5 Flash** LLM über deterministisches *Function Calling*, sodass Netzanalysten den Netzzustand in natürlicher Sprache abfragen können.
+Der **GridOps AI Intelligence Prototyp** adressiert dieses Problem mit einer durchgängigen, KI-gestützten Netzüberwachungs- und Anomalieerkennungsplattform. Entwickelt primär für **Verteilnetzbetreiber (VNB)**, kombiniert das System unüberwachtes Maschinelles Lernen (**Isolation Forest**) zur automatischen Erkennung statistischer Ausreißer mit Googles **Gemini 2.5 Flash** LLM über deterministisches *Function Calling*, sodass Netzanalysten den Netzzustand in natürlicher Sprache abfragen können.
 
 ### Kernergebnisse & Demonstration im Prototyp
 - **Datenverarbeitung & Qualitätsprüfung:** Ingestierung und Auditierung von 4.369 stündlichen Beobachtungen (Dezember 2019 bis Mai 2020) über 3 Teilnetze hinweg, inklusive Prüfung auf fehlende Werte (703 Zellen in 251 Zeilen) und doppelte Zeitstempel.
@@ -544,7 +544,7 @@ Phase 3: Serienproduktion (12–18 Monate geplant)
 
 ---
 
-## 21. Relevanz für WGI GmbH
+## 21. Relevanz für grid operations organizations
 
 Der Prototyp demonstriert Kernkompetenzen für die Rolle des **AI Solution Consultants**:
 
@@ -567,7 +567,7 @@ Der Prototyp demonstriert Kernkompetenzen für die Rolle des **AI Solution Consu
 ## 23. Produkt-Positionierungserklärung
 
 > **Für** Verteilnetzbetreiber und Energieanalysten, **die** ungewöhnliche Betriebszustände in großen Telemetriedatenmengen identifizieren müssen,  
-> **ist der WGI AI Grid Operations Platform** ein KI-gestütztes Überwachungssystem,  
+> **ist der GridOps AI Platform** ein KI-gestütztes Überwachungssystem,  
 > **das** unüberwachte ML-Anomaliebewertung mit faktenbasierter Konversations-KI verbindet.  
 > **Im Gegensatz zu** traditionellen SCADA-Alarmen mit starren Einzelschwellenwerten  
 > **erkennt unser Produkt** mehrdimensionale Betriebsanomalien und liefert halluzinationsfreie Erläuterungen auf Basis von Backend-Daten.
@@ -598,9 +598,9 @@ Der Prototyp demonstriert Kernkompetenzen für die Rolle des **AI Solution Consu
 
 ## 25. Fazit & Ausblick
 
-Der **WGI AI Grid Operations Intelligence Prototyp** belegt erfolgreich, dass die Kombination aus unüberwachtem Maschinellem Lernen und faktenbasierter Konversations-KI eine leistungsfähige Grundlage für die Netzbetriebsführung bildet.
+Der **GridOps AI Intelligence Prototyp** belegt erfolgreich, dass die Kombination aus unüberwachtem Maschinellem Lernen und faktenbasierter Konversations-KI eine leistungsfähige Grundlage für die Netzbetriebsführung bildet.
 
-Mit einem **Recall von 100 %** im Out-of-Sample-Testdatensatz und einer halluzinationsfreien KI-Architektur bietet das System eine fundierte Basis für künftige Kunden-Pilotprojekte der WGI GmbH.
+Mit einem **Recall von 100 %** im Out-of-Sample-Testdatensatz und einer halluzinationsfreien KI-Architektur bietet das System eine fundierte Basis für künftige Kunden-Pilotprojekte der grid operations organizations.
 
 ---
 
