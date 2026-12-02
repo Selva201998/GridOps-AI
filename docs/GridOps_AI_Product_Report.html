@@ -290,9 +290,7 @@ This prototype is <strong>not</strong> connected to real SCADA (Supervisory Cont
 <h2 id="8-screenshot-documentation-explanations">8. Screenshot Documentation &amp; Explanations</h2>
 <p>The following 10 figures depict actual high-resolution screenshots captured directly from the live running application (<code>http://localhost:3000</code>).</p>
 <h3 id="figure-1-main-dashboard-overview">Figure 1 — Main Dashboard Overview</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Figure 1: Main Dashboard Overview" src="figures/fig1_main_dashboard.png"></p>
 <ul>
 <li><strong>Purpose:</strong> Central operational workspace giving grid operators an instant high-level overview of network stability, active anomalies, and telemetry graphs.</li>
 <li><strong>What the User Sees:</strong> Four executive KPI cards at the top (Total Observations: 4,369, Active Anomalies: 28, Isolation Forest ROC-AUC: 0.8261, Active Model: Isolation Forest), sub-grid selector tabs (Grid 1, Grid 2, Grid 3), interactive time-series line chart, and recent anomaly log feed.</li>
@@ -302,9 +300,7 @@ This prototype is <strong>not</strong> connected to real SCADA (Supervisory Cont
 </ul>
 <hr>
 <h3 id="figure-2-grid-telemetry-monitor">Figure 2 — Grid Telemetry Monitor</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Figure 2: Grid Telemetry Monitor" src="figures/fig2_telemetry_monitor.png"></p>
 <ul>
 <li><strong>Purpose:</strong> Dedicated time-series telemetry workspace for granular inspection of sub-grid electrical behavior.</li>
 <li><strong>What the User Sees:</strong> Sub-grid cards comparing Grid 1, Grid 2, and Grid 3 telemetry averages, paired with synchronized Recharts graphs for Load (MW), Network Loss (MW), and Temperature (°C).</li>
@@ -314,9 +310,7 @@ This prototype is <strong>not</strong> connected to real SCADA (Supervisory Cont
 </ul>
 <hr>
 <h3 id="figure-3-anomaly-log-timeline">Figure 3 — Anomaly Log Timeline</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Figure 3: Anomaly Log Timeline" src="figures/fig3_anomaly_timeline.png"></p>
 <ul>
 <li><strong>Purpose:</strong> chronological log of all flagged operational anomalies across the grid network.</li>
 <li><strong>What the User Sees:</strong> Filterable table displaying Observation Timestamp, Sub-Grid Identifier, Calibrated Anomaly Score, Severity Badge (<code>HIGH</code> / <code>MEDIUM</code>), Key Feature Deviations, and an "Inspect" button.</li>
@@ -326,9 +320,7 @@ This prototype is <strong>not</strong> connected to real SCADA (Supervisory Cont
 </ul>
 <hr>
 <h3 id="figure-4-anomaly-detail-inspection-drawer">Figure 4 — Anomaly Detail Inspection Drawer</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Figure 4: Anomaly Detail Inspection Drawer" src="figures/fig4_anomaly_details.png"></p>
 <ul>
 <li><strong>Purpose:</strong> Deep-dive analytical side-drawer for investigating specific flagged timestamps.</li>
 <li><strong>What the User Sees:</strong> Slide-over panel detailing exact timestamp telemetry (Load, Loss, Temp), raw Isolation Forest decision score, baseline comparison against monthly means, and an automated LLM commentary card.</li>
@@ -338,9 +330,7 @@ This prototype is <strong>not</strong> connected to real SCADA (Supervisory Cont
 </ul>
 <hr>
 <h3 id="figure-5-ai-grid-assistant-interface">Figure 5 — AI Grid Assistant Interface</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Figure 5: AI Grid Assistant Interface" src="figures/fig5_ai_assistant_interface.png"></p>
 <ul>
 <li><strong>Purpose:</strong> Conversational interface enabling natural language interactions with the underlying grid database and ML models.</li>
 <li><strong>What the User Sees:</strong> Dark-mode chat UI with branding badge ("Gemini 2.5 Flash"), conversation history pane, quick prompt suggestion chips (<em>"Which grid has the most anomalies?"</em>, <em>"Compare Grid 1 and Grid 3"</em>), and user input text area.</li>
@@ -350,9 +340,7 @@ This prototype is <strong>not</strong> connected to real SCADA (Supervisory Cont
 </ul>
 <hr>
 <h3 id="figure-6-ai-grid-assistant-response-backend-tool-evidence">Figure 6 — AI Grid Assistant Response &amp; Backend Tool Evidence</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Figure 6: AI Grid Assistant Response" src="figures/fig6_ai_chat_response.png"></p>
 <ul>
 <li><strong>Purpose:</strong> Demonstrates grounded LLM reasoning backed by deterministic tool output.</li>
 <li><strong>What the User Sees:</strong> User prompt (<em>"Which grid has the most anomalies?"</em>), expandable tool invocation block (<code>get_grid_anomalies</code>), and formatted AI response containing exact count breakdowns per sub-grid.</li>
@@ -362,9 +350,7 @@ This prototype is <strong>not</strong> connected to real SCADA (Supervisory Cont
 </ul>
 <hr>
 <h3 id="figure-7-model-evaluation-benchmarking">Figure 7 — Model Evaluation &amp; Benchmarking</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Figure 7: Model Evaluation" src="figures/fig7_model_evaluation.png"></p>
 <ul>
 <li><strong>Purpose:</strong> MLOps governance dashboard evaluating model performance on chronological test data.</li>
 <li><strong>What the User Sees:</strong> Side-by-side metric comparison cards (Isolation Forest vs. XGBoost Baseline), Precision-Recall &amp; ROC-AUC performance indicators, confusion matrices, and feature importance rankings.</li>
@@ -374,9 +360,7 @@ This prototype is <strong>not</strong> connected to real SCADA (Supervisory Cont
 </ul>
 <hr>
 <h3 id="figure-8-data-quality-matrix">Figure 8 — Data Quality Matrix</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Figure 8: Data Quality Matrix" src="figures/fig8_data_quality.png"></p>
 <ul>
 <li><strong>Purpose:</strong> Data engineering audit tool reporting dataset health and pre-processing statistics.</li>
 <li><strong>What the User Sees:</strong> Dataset summary grid (4,369 rows, 39 columns, 703 total missing values across 251 rows), missing value distribution per feature, duplicate timestamp checks, and numerical feature min/max/mean statistics.</li>
@@ -386,9 +370,7 @@ This prototype is <strong>not</strong> connected to real SCADA (Supervisory Cont
 </ul>
 <hr>
 <h3 id="figure-9-grid-analytics-correlation">Figure 9 — Grid Analytics &amp; Correlation</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Figure 9: Grid Analytics" src="figures/fig9_grid_analytics.png"></p>
 <ul>
 <li><strong>Purpose:</strong> Advanced analytical view investigating grid loss ratios and inter-grid operational correlations.</li>
 <li><strong>What the User Sees:</strong> Sub-grid loss-to-load percentage cards, scatter plots showing load vs. loss relationships, and temporal loss distribution charts.</li>
@@ -398,9 +380,7 @@ This prototype is <strong>not</strong> connected to real SCADA (Supervisory Cont
 </ul>
 <hr>
 <h3 id="figure-10-about-poc-system-architecture-modal">Figure 10 — About PoC &amp; System Architecture Modal</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Figure 10: About PoC &amp; System Architecture Modal" src="figures/fig10_about_architecture_modal.png"></p>
 <ul>
 <li><strong>Purpose:</strong> In-app documentation overlay detailing system architecture, project scope, disclaimers, and future roadmap.</li>
 <li><strong>What the User Sees:</strong> Modal window presenting technical architecture overview, active disclaimer callouts, technology stack summary, and Phase 1 → Phase 3 evolution plan.</li>
