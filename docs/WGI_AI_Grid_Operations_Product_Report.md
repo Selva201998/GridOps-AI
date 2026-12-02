@@ -1,11 +1,11 @@
-# WGI AI Grid Operations Intelligence
+# GridOps AI Intelligence
 ## Product & Technical Prototype Report
 
 **Subtitle:** AI-Assisted Electricity Grid Monitoring, Anomaly Detection and Conversational Analytics  
 **Status:** Prototype • Non-Operational  
 **Date:** August 14, 2026  
 **Version:** 1.0.0  
-**Authors:** AI Solution Engineering Team (Inspired by WGI GmbH Use Cases)  
+**Authors:** AI Solution Engineering Team (Inspired by grid operations organizations Use Cases)  
 **Technology Stack:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, FastAPI, scikit-learn, joblib, Pydantic, Gemini 2.5 Flash  
 
 ---
@@ -37,7 +37,7 @@
 18. [Target Client Use Case](#18-target-client-use-case)
 19. [Business Value Analysis](#19-business-value-analysis)
 20. [Prototype → Pilot → Production Roadmap](#20-prototype--pilot--production-roadmap)
-21. [Relevance to WGI](#21-relevance-to-wgi)
+21. [Relevance to Grid Operations](#21-relevance-to-grid-operations)
 22. [Recommended Future Features](#22-recommended-future-features)
 23. [Product Positioning Statement](#23-product-positioning-statement)
 24. [10-Minute Executive Demo Story](#24-10-minute-executive-demo-story)
@@ -49,7 +49,7 @@
 
 Electricity grid operators face an unprecedented influx of high-frequency operational time-series data from distribution transformers, substations, and smart grid meters. Identifying subtle operational anomalies—such as unseasonal thermal expansion, localized distribution loss spikes, or sudden load imbalances—across thousands of hourly records requires intensive manual data triage. Traditional threshold-based monitoring systems often trigger alarm fatigue or fail to catch complex multi-variable interactions.
 
-The **WGI AI Grid Operations Intelligence Prototype** addresses this challenge by providing an end-to-end, AI-assisted telemetry monitoring and anomaly detection platform. Designed primarily for Distribution System Operators (DSOs / *Verteilnetzbetreiber*), the system combines unsupervised Machine Learning (**Isolation Forest**) to automatically surface unusual network behavior and Google's **Gemini 2.5 Flash** LLM integrated via deterministic function calling to allow operators to query grid status in natural language.
+The **GridOps AI Intelligence Prototype** addresses this challenge by providing an end-to-end, AI-assisted telemetry monitoring and anomaly detection platform. Designed primarily for Distribution System Operators (DSOs / *Verteilnetzbetreiber*), the system combines unsupervised Machine Learning (**Isolation Forest**) to automatically surface unusual network behavior and Google's **Gemini 2.5 Flash** LLM integrated via deterministic function calling to allow operators to query grid status in natural language.
 
 ### Key Highlights & Prototype Demonstrations
 - **Data Ingestion & Quality Validation:** Ingests and validates 4,369 hourly observations (covering December 2019 through May 2020) across 3 sub-grids, screening for missing values (703 total across 251 rows) and duplicate timestamps.
@@ -64,7 +64,7 @@ The prototype proves that combining statistical ML anomaly scoring with grounded
 
 ## 2. Project Objective
 
-The primary objective of the WGI AI Grid Operations Prototype is to demonstrate a practical, end-to-end AI solution tailored to electricity-grid operational data. The project fulfills seven key functional pillars:
+The primary objective of the GridOps AI Prototype is to demonstrate a practical, end-to-end AI solution tailored to electricity-grid operational data. The project fulfills seven key functional pillars:
 
 1. **Time-Series Telemetry Ingestion:** Processing multi-grid hourly load (MW), network loss (MW), and environmental temperature (°C) measurements.
 2. **Automated Data Quality Audit:** Screen for missing observations, timestamp gaps, duplicate entries, and anomalous feature distributions.
@@ -637,9 +637,9 @@ Phase 3: Enterprise Production (12–18 Months Proposed)
 
 ---
 
-## 21. Relevance to WGI
+## 21. Relevance to Grid Operations
 
-This prototype demonstrates core competencies directly applicable to the **AI Solution Consultant** role and WGI GmbH client engagements:
+This prototype demonstrates core competencies directly applicable to the **AI Solution Consultant** role and grid operations organizations client engagements:
 
 1. **Energy Domain Competency:** Mastery of electricity grid operational dynamics (load balancing, technical losses, thermal dependencies, DSO/TSO structures).
 2. **End-to-End AI Architecture:** Ability to bridge statistical ML (scikit-learn) with state-of-the-art LLM function calling (Gemini 2.5 Flash).
@@ -661,7 +661,7 @@ This prototype demonstrates core competencies directly applicable to the **AI So
 ## 23. Product Positioning Statement
 
 > **For** Distribution System Operators and energy utility analysts **who** need to identify and investigate unusual grid behavior across high-volume telemetry,  
-> **The WGI AI Grid Operations Platform** is an AI-assisted intelligence dashboard  
+> **The GridOps AI Platform** is an AI-assisted intelligence dashboard  
 > **That** combines unsupervised Machine Learning anomaly scoring with grounded conversational AI.  
 > **Unlike** traditional SCADA alarms that rely on static single-variable thresholds,  
 > **Our product** detects complex multi-variable operational anomalies and provides zero-hallucination natural language explanations backed by backend tool evidence.
@@ -698,9 +698,9 @@ This prototype demonstrates core competencies directly applicable to the **AI So
 
 ## 25. Final Conclusion
 
-The **WGI AI Grid Operations Intelligence Prototype** successfully proves that combining unsupervised Machine Learning with grounded conversational LLM tools delivers a powerful, scalable framework for modern electricity grid monitoring.
+The **GridOps AI Intelligence Prototype** successfully proves that combining unsupervised Machine Learning with grounded conversational LLM tools delivers a powerful, scalable framework for modern electricity grid monitoring.
 
-By achieving **100% Recall** on chronological out-of-sample test data and eliminating LLM hallucinations through deterministic function calling, the prototype demonstrates high technical maturity. It establishes a solid foundation for WGI client engagements, offering a clear, structured progression from an offline technical proof-of-concept into an enterprise-grade client pilot.
+By achieving **100% Recall** on chronological out-of-sample test data and eliminating LLM hallucinations through deterministic function calling, the prototype demonstrates high technical maturity. It establishes a solid foundation for grid operations projects, offering a clear, structured progression from an offline technical proof-of-concept into an enterprise-grade client pilot.
 
 ---
 
