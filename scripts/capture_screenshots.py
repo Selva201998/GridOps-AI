@@ -7,6 +7,7 @@ publishing incomplete or old-branded screenshots if any expected view breaks.
 from __future__ import annotations
 
 import argparse
+import struct
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -30,7 +31,7 @@ def main() -> None:
             body = page.locator("body").inner_text()
             if "WGI" in body:
                 raise RuntimeError(f"Legacy WGI branding visible while capturing {filename}")
-            page.screenshot(path=str(OUT / filename), full_page=True, animations="disabled")
+            page.screenshot(path=str(OUT / filename), full_page=False, animations="disabled")
             print("Captured", filename, flush=True)
 
         # Verify the backend-provided data loaded into the dashboard.
@@ -85,6 +86,11 @@ def main() -> None:
     for file in expected:
         if not file.exists() or file.stat().st_size < 20000:
             raise RuntimeError(f"Screenshot missing or suspiciously small: {file}")
+        with file.open("rb") as image_file:
+            header = image_file.read(24)
+        size = struct.unpack(">II", header[16:24])
+        if size != (1800, 1100):
+            raise RuntimeError(f"Screenshot viewport size mismatch: {file} {size}")
     print("All 10 GridOps AI screenshots successfully captured and validated.")
 
 if __name__ == "__main__":
