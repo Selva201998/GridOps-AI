@@ -76,7 +76,7 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
 
   useEffect(() => {
     if (isOpen && initialQuery) {
-      handleSend(initialQuery.text, initialQuery.grid, initialQuery.timestamp);
+      Promise.resolve().then(() => handleSend(initialQuery.text, initialQuery.grid, initialQuery.timestamp));
     }
   }, [isOpen, initialQuery]);
 

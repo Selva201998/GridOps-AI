@@ -74,7 +74,7 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({ initialQuery }
 
   useEffect(() => {
     if (initialQuery && initialQuery.text) {
-      handleSend(initialQuery.text, initialQuery.grid, initialQuery.timestamp);
+      Promise.resolve().then(() => handleSend(initialQuery.text, initialQuery.grid, initialQuery.timestamp));
     }
   }, [initialQuery]);
 
