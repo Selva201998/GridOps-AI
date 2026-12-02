@@ -18,7 +18,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
         <div className="px-6 py-4 bg-[#0B2545] text-white flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="h-8 w-8 rounded-lg bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400 font-bold text-sm">
-              WGI
+              GO
             </div>
             <div>
               <h3 className="text-base font-bold">GridOps AI Intelligence — Prototype Scope</h3>

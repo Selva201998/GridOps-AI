@@ -1,0 +1,101 @@
+name: Capture fresh GridOps AI screenshots
+
+on:
+  push:
+    branches:
+      - assets/refresh-gridops-screenshots
+    paths:
+      - .github/workflows/capture-gridops-screenshots.yml
+      - scripts/capture_screenshots.py
+      - frontend/src/components/AboutModal.tsx
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install fastapi 'uvicorn[standard]' pandas numpy scikit-learn pyarrow xgboost joblib pydantic-settings google-genai
+          python -m pip install -r scripts/requirements-docs.txt
+          python -m playwright install --with-deps chromium
+      - name: Generate the missing processed dataset from versioned source CSV
+        run: |
+          mkdir -p backend/data
+          cp test.csv/test.csv backend/data/test.csv
+          cd backend
+          python -m app.ml.train
+          test -s models/processed_dataset.parquet
+      - name: Install Next.js dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Launch live FastAPI + Next.js
+        run: |
+          cd backend
+          nohup python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/gridops-api.log 2>&1 &
+          cd ../frontend
+          nohup npm run dev -- --hostname 127.0.0.1 > /tmp/gridops-web.log 2>&1 &
+          cd ..
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8000/api/health > /tmp/gridops-health.json && curl -fsS http://127.0.0.1:3000 > /dev/null; then
+              echo "Both app services are ready"
+              cat /tmp/gridops-health.json
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/gridops-api.log || true
+          cat /tmp/gridops-web.log || true
+          exit 1
+      - name: Capture 10 live screenshots
+        run: python scripts/capture_screenshots.py
+      - name: Generate updated reports containing verified new screenshots
+        run: python scripts/regenerate_reports.py --include-screenshots
+      - name: Verify generated documents and screenshots
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          for p in Path("docs").glob("GridOps_AI_Product_Report*.html"):
+              content=p.read_text(encoding="utf-8")
+              assert "WGI" not in content, f"Legacy branding in {p}"
+              assert "file:///C:" not in content, f"Legacy asset path in {p}"
+          screenshots=sorted(Path("docs/figures").glob("fig*.png"))
+          assert len(screenshots) == 10, len(screenshots)
+          for p in screenshots:
+              assert p.stat().st_size>20000, p
+          for p in Path("docs").glob("GridOps_AI_Product_Report*.pdf"):
+              assert p.stat().st_size>20000, p
+          print("Verified 10 PNG captures and 4 HTML/PDF outputs")
+          PY
+      - name: Commit refreshed images and reports to feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/figures docs/GridOps_AI_Product_Report.html docs/GridOps_AI_Product_Report.pdf docs/GridOps_AI_Product_Report_DE.html docs/GridOps_AI_Product_Report_DE.pdf
+          if git diff --cached --quiet; then
+            echo "All generated assets already current"
+          else
+            git commit -m "Update GridOps AI screenshots and illustrated reports from live application"
+            git push
+          fi
+      - name: Upload screenshots for manual visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gridops-screenshots
+          path: docs/figures/fig*.png
+          if-no-files-found: warn
