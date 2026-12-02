@@ -14,7 +14,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ onOpenChat, activeTabTitle
       {/* Title & Path */}
       <div className="flex items-center space-x-3">
         <div className="flex items-center space-x-2">
-          <span className="text-sm font-extrabold text-[#0B2545] tracking-tight">WGI GmbH</span>
+          <span className="text-sm font-extrabold text-[#0B2545] tracking-tight">GridOps AI</span>
           <span className="text-slate-300">/</span>
           <span className="text-sm font-bold text-slate-800">AI Grid Intelligence</span>
         </div>
