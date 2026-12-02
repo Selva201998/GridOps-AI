@@ -1,0 +1,52 @@
+name: Regenerate GridOps AI reports
+
+on:
+  push:
+    branches:
+      - reports/generate-gridops-pdfs
+    paths:
+      - .github/workflows/regenerate-gridops-reports.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-reports:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install report tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r scripts/requirements-docs.txt
+      - name: Generate PDF and HTML reports
+        run: python scripts/regenerate_reports.py
+      - name: Confirm no WGI in generated report text
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          for p in Path("docs").glob("GridOps_AI_Product_Report*.html"):
+              text=p.read_text(encoding="utf-8")
+              assert "WGI" not in text, f"Legacy branding remains in {p}"
+              assert "file:///C:" not in text, f"Legacy local path remains in {p}"
+              print(f"Checked: {p} ({len(text)} characters)")
+          PY
+      - name: Commit generated reports to feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/GridOps_AI_Product_Report.html docs/GridOps_AI_Product_Report.pdf docs/GridOps_AI_Product_Report_DE.html docs/GridOps_AI_Product_Report_DE.pdf
+          if git diff --cached --quiet; then
+            echo "Generated artifacts are already current"
+          else
+            git commit -m "Regenerate English and German GridOps AI PDF/HTML reports"
+            git push
+          fi
