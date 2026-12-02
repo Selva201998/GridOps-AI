@@ -271,9 +271,7 @@ Dieser Prototyp ist <strong>nicht</strong> mit realen SCADA-, GIS-, ERP- (z. B. 
 <h2 id="8-screenshot-dokumentation-erlauterungen">8. Screenshot-Dokumentation &amp; Erläuterungen</h2>
 <p>Die folgenden 10 Abbildungen zeigen hochauflösende Screenshots, die direkt aus der laufenden Anwendung (<code>http://localhost:3000</code>) erfasst wurden.</p>
 <h3 id="abbildung-1-haupt-dashboard-uberblick">Abbildung 1 — Haupt-Dashboard Überblick</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Abbildung 1: Haupt-Dashboard Überblick" src="figures/fig1_main_dashboard.png"></p>
 <ul>
 <li><strong>Zweck:</strong> Zentraler Arbeitsbereich für Netzbetreiber mit Kennzahlen, Teilnetz-Tabs und Zeitreihen-Diagramm.</li>
 <li><strong>Sichtbare Elemente:</strong> Executive KPI-Karten (Beobachtungen: 4.369, Anomalien: 28, ROC-AUC: 0,8261, Modell: Isolation Forest), Teilnetz-Tabs, Recharts-Zeitreihengraph mit roten Anomaliepunkten und Anomalie-Feed.</li>
@@ -283,9 +281,7 @@ Dieser Prototyp ist <strong>nicht</strong> mit realen SCADA-, GIS-, ERP- (z. B. 
 </ul>
 <hr>
 <h3 id="abbildung-2-netz-telemetrie-monitor">Abbildung 2 — Netz-Telemetrie-Monitor</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Abbildung 2: Netz-Telemetrie-Monitor" src="figures/fig2_telemetry_monitor.png"></p>
 <ul>
 <li><strong>Zweck:</strong> Spezialisierter Bereich zur detaillierten Betrachtung stündlicher Last-, Verlust- und Temperaturverläufe.</li>
 <li><strong>Sichtbare Elemente:</strong> Teilnetz-Vergleichskarten sowie synchrone Kurven für Last (MW), Verlust (MW) und Temperatur (°C).</li>
@@ -295,9 +291,7 @@ Dieser Prototyp ist <strong>nicht</strong> mit realen SCADA-, GIS-, ERP- (z. B. 
 </ul>
 <hr>
 <h3 id="abbildung-3-anomalie-zeitleiste">Abbildung 3 — Anomalie-Zeitleiste</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Abbildung 3: Anomalie-Zeitleiste" src="figures/fig3_anomaly_timeline.png"></p>
 <ul>
 <li><strong>Zweck:</strong> Chronologisches Protokoll aller erkannten Netzanomalien.</li>
 <li><strong>Sichtbare Elemente:</strong> Filterbare Tabelle mit Zeitstempel, Teilnetz-ID, kalibriertem Anomaliewert, Schweregrad-Badge (<code>HIGH</code> / <code>MEDIUM</code>) und Inspektions-Button.</li>
@@ -307,9 +301,7 @@ Dieser Prototyp ist <strong>nicht</strong> mit realen SCADA-, GIS-, ERP- (z. B. 
 </ul>
 <hr>
 <h3 id="abbildung-4-anomalie-detail-drawer">Abbildung 4 — Anomalie-Detail-Drawer</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Abbildung 4: Anomalie-Detail-Drawer" src="figures/fig4_anomaly_details.png"></p>
 <ul>
 <li><strong>Zweck:</strong> Detaillierte Einzelfallprüfung eines ausgewählten Zeitstempels.</li>
 <li><strong>Sichtbare Elemente:</strong> Slide-Over-Panel mit Rohwerten (Last, Verlust, Temp), Modell-Score, Abweichungen vom Monatsmittel und KI-Erläuterung.</li>
@@ -319,9 +311,7 @@ Dieser Prototyp ist <strong>nicht</strong> mit realen SCADA-, GIS-, ERP- (z. B. 
 </ul>
 <hr>
 <h3 id="abbildung-5-ki-grid-assistant-benutzeroberflache">Abbildung 5 — KI-Grid-Assistant Benutzeroberfläche</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Abbildung 5: KI-Grid-Assistant Benutzeroberfläche" src="figures/fig5_ai_assistant_interface.png"></p>
 <ul>
 <li><strong>Zweck:</strong> Sprachbasierte Interaktion mit der Netzdatenbank und den ML-Modellen.</li>
 <li><strong>Sichtbare Elemente:</strong> Dark-Mode-Chatfenster mit Gemini 2.5 Flash Badge, Vorgeschlagene Beispielfragen und Eingabefeld.</li>
@@ -331,9 +321,7 @@ Dieser Prototyp ist <strong>nicht</strong> mit realen SCADA-, GIS-, ERP- (z. B. 
 </ul>
 <hr>
 <h3 id="abbildung-6-ki-antwort-backend-evidenz">Abbildung 6 — KI-Antwort &amp; Backend-Evidenz</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Abbildung 6: KI-Antwort &amp; Backend-Evidenz" src="figures/fig6_ai_chat_response.png"></p>
 <ul>
 <li><strong>Zweck:</strong> Nachweis der faktenbasierten KI-Antwortgenerierung durch Werkzeugaufrufe.</li>
 <li><strong>Sichtbare Elemente:</strong> Nutzereingabe (<em>"Welches Teilnetz hat die meisten Anomalien?"</em>), ausklappbarer Aufrufblock (<code>get_grid_anomalies</code>) und formatierte Antwort.</li>
@@ -343,9 +331,7 @@ Dieser Prototyp ist <strong>nicht</strong> mit realen SCADA-, GIS-, ERP- (z. B. 
 </ul>
 <hr>
 <h3 id="abbildung-7-modell-evaluierung-benchmarking">Abbildung 7 — Modell-Evaluierung &amp; Benchmarking</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Abbildung 7: Modell-Evaluierung" src="figures/fig7_model_evaluation.png"></p>
 <ul>
 <li><strong>Zweck:</strong> MLOps-Dashboard zur Bewertung der ML-Performanz auf Out-of-Sample-Testdaten.</li>
 <li><strong>Sichtbare Elemente:</strong> Vergleichskarten (Isolation Forest vs. XGBoost), Precision-Recall- &amp; ROC-AUC-Indikatoren sowie Konfusionsmatrizen.</li>
@@ -355,9 +341,7 @@ Dieser Prototyp ist <strong>nicht</strong> mit realen SCADA-, GIS-, ERP- (z. B. 
 </ul>
 <hr>
 <h3 id="abbildung-8-datenqualitats-matrix">Abbildung 8 — Datenqualitäts-Matrix</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Abbildung 8: Datenqualitäts-Matrix" src="figures/fig8_data_quality.png"></p>
 <ul>
 <li><strong>Zweck:</strong> Data-Engineering-Audit zur Überwachung von Datenkonsistenz und Fehlwerten.</li>
 <li><strong>Sichtbare Elemente:</strong> Übersichtsraster (4.369 Zeilen, 39 Spalten, 703 fehlende Werte), Verteilung pro Merkmal und Bereichsstatistiken.</li>
@@ -367,9 +351,7 @@ Dieser Prototyp ist <strong>nicht</strong> mit realen SCADA-, GIS-, ERP- (z. B. 
 </ul>
 <hr>
 <h3 id="abbildung-9-netz-analytik-verlustquoten">Abbildung 9 — Netz-Analytik &amp; Verlustquoten</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Abbildung 9: Netz-Analytik" src="figures/fig9_grid_analytics.png"></p>
 <ul>
 <li><strong>Zweck:</strong> Weitergehende Analyse von Verlust-Last-Verhältnissen und Teilnetzkorrelationen.</li>
 <li><strong>Sichtbare Elemente:</strong> Quoten-Karten ($\frac{Verlust}{Last}$), Streudiagramme und zeitliche Verlustverteilungen.</li>
@@ -379,9 +361,7 @@ Dieser Prototyp ist <strong>nicht</strong> mit realen SCADA-, GIS-, ERP- (z. B. 
 </ul>
 <hr>
 <h3 id="abbildung-10-about-poc-systemarchitektur-modal">Abbildung 10 — About PoC &amp; Systemarchitektur-Modal</h3>
-<blockquote>
-<p>Screenshot omitted: regenerate and review the current GridOps AI UI capture before publishing.</p>
-</blockquote>
+<p><img alt="Abbildung 10: About PoC &amp; Systemarchitektur-Modal" src="figures/fig10_about_architecture_modal.png"></p>
 <ul>
 <li><strong>Zweck:</strong> In-App-Dokumentation zu Systemarchitektur, Rahmenbedingungen und Roadmap.</li>
 <li><strong>Sichtbare Elemente:</strong> Modal-Fenster mit Technologie-Übersicht, Disclaimer-Hinweisen und Phase 1 bis Phase 3 Roadmap.</li>

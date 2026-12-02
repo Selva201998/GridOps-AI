@@ -1,46 +1,35 @@
-# GridOps AI — Rebranding and report regeneration
+# GridOps AI — Screenshot and report generation
 
-This repository was originally developed under a WGI-specific prototype name.
-The application and Markdown source documents now use **GridOps AI**.
+The GridOps AI application and published screenshots are independent of the original WGI-specific prototype branding.
+The **10 screenshots** in `docs/figures` have been recaptured from a running Next.js frontend and FastAPI backend with a locally generated historical dataset. They are consistent **1800 × 1100** viewport captures, not full-page images of a long scrolling table.
 
-## Generate English and German PDF + HTML reports
+## Automated workflow
+
+The GitHub Actions workflow at `.github/workflows/capture-gridops-screenshots.yml` prepares the processed dataset from `test.csv/test.csv` (without committing training artifacts), launches both services, captures 10 screens, and regenerates the English and German PDF/HTML reports.
+
+All captures use actual rendered UI data. The assistant response screenshot uses the backend deterministic fallback when an external Gemini API key is unavailable.
+
+## Build the reports locally
 
 ```bash
 python -m pip install -r scripts/requirements-docs.txt
-python scripts/regenerate_reports.py
+python scripts/regenerate_reports.py --include-screenshots
 ```
 
-By default, the generator **omits historical screenshots** from both outputs,
-because the original captured dashboard images still show the WGI brand.
-This produces brand-consistent text reports without misrepresenting stale images.
+The report generator also supports generating image-free reports without `--include-screenshots`. Images should only be included after verifying that all ten screenshots are current and free of legacy branding.
 
-## Capture fresh screenshots
+## Recapture locally
 
-Start the backend and frontend locally (backend port 8000, frontend port 3000),
-then run:
+Run the backend on port 8000 and the frontend on port 3000 following the README quick start. Then:
 
 ```bash
 python -m playwright install chromium
 python scripts/capture_screenshots.py
-```
-
-This captures the overview, monitoring, anomaly timeline, assistant view,
-model evaluation, data quality, analytics and About dialog from the live UI.
-The anomaly detail and populated AI chat response captures (fig4 and fig6)
-require manual interaction and validation. Replace those too before publishing.
-
-**Verify the new screenshots visually before regenerating with images:**
-
-```bash
 python scripts/regenerate_reports.py --include-screenshots
 ```
 
-Do not use the include-screenshots option until all referenced images are refreshed.
-The historical PNGs in `docs/figures` remain unchanged until replacement.
+The capture script tests all ten UI screens, including the anomaly inspection drawer and a real offline assistant query. It checks for visible `WGI` text and enforces 1800 × 1100 PNG dimensions.
 
 ## Validation
 
-From `frontend/`, run `npm ci && npm run build`.
-Review both generated PDFs visually and confirm that all pictures, data,
-charts and diagrams match the current application. These scripts do not
-change any model, dataset or API behavior.
+Run `npm ci && npm run build` from `frontend/`. Check generated PDFs visually for page breaks, diagrams, tables, and screenshot legibility. The screenshot workflow does not modify the ML source code, the project's trained models, or its API behavior.
