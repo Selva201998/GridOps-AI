@@ -1,48 +1,90 @@
 #!/usr/bin/env python3
-"""Capture current GridOps AI UI screenshots from a running frontend + backend.
+"""Capture actual GridOps AI UI screenshots with live backend data.
 
-Start backend on :8000 and frontend on :3000 first. This tool deliberately
-captures actual rendered pages rather than cosmetically editing old WGI images.
-Check all screenshots before including them in reports.
+Requires running frontend (:3000) and backend (:8000). Fails rather than
+publishing incomplete or old-branded screenshots if any expected view breaks.
 """
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "figures"
-NAV = (
-    ("Grid Monitor", "fig2_telemetry_monitor.png"),
-    ("Anomalies", "fig3_anomaly_timeline.png"),
-    ("AI Assistant", "fig5_ai_assistant_interface.png"),
-    ("Model Evaluation", "fig7_model_evaluation.png"),
-    ("Data Quality", "fig8_data_quality.png"),
-    ("Analytics", "fig9_grid_analytics.png"),
-)
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--url", default="http://localhost:3000")
+    parser.add_argument("--url", default="http://127.0.0.1:3000")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1800, "height": 1100}, device_scale_factor=1)
-        page.goto(args.url, wait_until="networkidle", timeout=60000)
-        page.get_by_text("GridOps AI", exact=True).first.wait_for(timeout=15000)
-        page.screenshot(path=str(OUT / "fig1_main_dashboard.png"), full_page=True)
-        for label, filename in NAV:
-            page.get_by_role("button", name=label, exact=True).first.click()
+        page.set_default_timeout(30000)
+        page.goto(args.url, wait_until="networkidle", timeout=90000)
+        expect(page.get_by_text("GridOps AI", exact=True).first).to_be_visible()
+
+        def capture(filename: str) -> None:
             page.wait_for_timeout(1200)
-            page.screenshot(path=str(OUT / filename), full_page=True)
-            print("Captured", filename)
-        page.get_by_role("button", name="About PoC & Roadmap").click()
-        page.wait_for_timeout(500)
-        page.screenshot(path=str(OUT / "fig10_about_architecture_modal.png"), full_page=True)
+            body = page.locator("body").inner_text()
+            if "WGI" in body:
+                raise RuntimeError(f"Legacy WGI branding visible while capturing {filename}")
+            page.screenshot(path=str(OUT / filename), full_page=True, animations="disabled")
+            print("Captured", filename, flush=True)
+
+        # Verify the backend-provided data loaded into the dashboard.
+        expect(page.get_by_text("Loading grid activity time-series data...")).to_have_count(0, timeout=45000)
+        capture("fig1_main_dashboard.png")
+
+        page.get_by_role("button", name="Grid Monitor", exact=True).click()
+        expect(page.get_by_text("Grid Telemetry & Anomaly Activity")).to_be_visible()
+        capture("fig2_telemetry_monitor.png")
+
+        page.get_by_role("button", name="Anomalies", exact=True).click()
+        expect(page.get_by_role("button", name="Inspect").first).to_be_visible(timeout=45000)
+        capture("fig3_anomaly_timeline.png")
+        page.get_by_role("button", name="Inspect").first.click()
+        expect(page.get_by_text("Observed Signals vs Historical Means")).to_be_visible(timeout=30000)
+        capture("fig4_anomaly_details.png")
+
+        # Switch to AI assistant; its first screenshot shows the clean interface.
+        page.get_by_role("button", name="AI Assistant", exact=True).click()
+        expect(page.get_by_text("Suggested Operational Queries")).to_be_visible()
+        capture("fig5_ai_assistant_interface.png")
+
+        # Run an actual offline-backend-backed query, not fabricated demo text.
+        page.get_by_role("button", name="Which grid has the most anomalies?", exact=True).click()
+        expect(page.locator("div.whitespace-pre-wrap.font-sans")).to_have_count(3, timeout=45000)
+        response = page.locator("div.whitespace-pre-wrap.font-sans").last.inner_text()
+        if "Unable to retrieve grid data" in response:
+            raise RuntimeError("AI assistant returned a backend connection error")
+        capture("fig6_ai_chat_response.png")
+
+        page.get_by_role("button", name="Model Evaluation", exact=True).click()
+        expect(page.get_by_text("Model Performance", exact=False).first).to_be_visible()
+        capture("fig7_model_evaluation.png")
+
+        page.get_by_role("button", name="Data Quality", exact=True).click()
+        expect(page.get_by_text("Data Quality & Preprocessing Matrix")).to_be_visible()
+        capture("fig8_data_quality.png")
+
+        page.get_by_role("button", name="Analytics", exact=True).click()
+        capture("fig9_grid_analytics.png")
+
+        page.get_by_role("button", name="About PoC & Roadmap", exact=True).click()
+        expect(page.get_by_text("GridOps AI Intelligence — Prototype Scope")).to_be_visible()
+        capture("fig10_about_architecture_modal.png")
         browser.close()
-    print("Capture complete. Manually regenerate anomaly-detail and AI-response examples")
-    print("(fig4 and fig6), then review all screenshots for legacy branding.")
+
+    expected = [OUT / f"fig{i}_{name}.png" for i, name in enumerate(
+        ("main_dashboard", "telemetry_monitor", "anomaly_timeline", "anomaly_details",
+         "ai_assistant_interface", "ai_chat_response", "model_evaluation",
+         "data_quality", "grid_analytics", "about_architecture_modal"), start=1)]
+    for file in expected:
+        if not file.exists() or file.stat().st_size < 20000:
+            raise RuntimeError(f"Screenshot missing or suspiciously small: {file}")
+    print("All 10 GridOps AI screenshots successfully captured and validated.")
 
 if __name__ == "__main__":
     main()
