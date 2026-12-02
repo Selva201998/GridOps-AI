@@ -8,15 +8,31 @@ This platform demonstrates how high-frequency energy time-series telemetry (grid
 
 ## Product demonstration
 
-The application includes an operations dashboard, grid telemetry monitoring, anomaly timeline, AI assistant, model evaluation and data-quality views.
+These screenshots were captured from the running **GridOps AI** frontend connected to its local FastAPI backend and historical grid telemetry. The system is a **non-operational technical prototype**.
 
-**Screenshots are temporarily withheld from this README** because older captures contain the previous WGI brand. Fresh GridOps AI screenshots can be captured using [the rebranding guide](docs/REBRANDING.md). They will be restored after visual review.
+### Operations dashboard
+
+![GridOps AI monitoring overview](docs/figures/fig1_main_dashboard.png)
+
+### Anomaly analysis
+
+![Anomaly inspection and contributing signals](docs/figures/fig4_anomaly_details.png)
+
+### Grounded AI assistant
+
+![Backend-grounded AI assistant response](docs/figures/fig6_ai_chat_response.png)
+
+### Machine-learning evaluation
+
+![Isolation Forest and XGBoost model evaluation](docs/figures/fig7_model_evaluation.png)
+
+[Browse the complete ten-screen UI gallery](docs/figures) · [Read the screenshot and report-generation guide](docs/REBRANDING.md)
 
 ---
 
 ## 📄 Technical Product Reports
 
-The English and German Markdown reports contain the updated GridOps AI branding. Existing PDF/HTML exports are retained for reference but have **not yet been regenerated** and may still display previous branding internally. Use the Markdown versions for the latest text:
+The English and German PDF/HTML reports have been regenerated using the updated **GridOps AI screenshots** and current Markdown source. These are illustrated technical reports of the non-operational prototype:
 
 - 🇬🇧 **English Product Report:** [`docs/GridOps_AI_Product_Report.pdf`](docs/GridOps_AI_Product_Report.pdf) | [`Markdown`](docs/GridOps_AI_Product_Report.md)
 - 🇩🇪 **German Product Report:** [`docs/GridOps_AI_Product_Report_DE.pdf`](docs/GridOps_AI_Product_Report_DE.pdf) | [`Markdown`](docs/GridOps_AI_Product_Report_DE.md)
@@ -28,7 +44,7 @@ The English and German Markdown reports contain the updated GridOps AI branding.
 - **Automated Data Quality Audit:** Screen 4,369 hourly records for missing entries, timestamp gaps, and value range anomalies.
 - **Unsupervised Anomaly Detection:** Employs scikit-learn Isolation Forest trained on 26 engineered features. Achieves **100% Recall** on out-of-sample test data (catching 28/28 historical ground-truth anomalies).
 - **Prototype Severity Cutoff:** Categorizes risk into `LOW`, `MEDIUM`, and `HIGH` based on an analytical threshold ($s \ge 0.85$).
-- **Zero-Hallucination Conversational AI:** Gemini 2.5 Flash fetches factual telemetry directly via 8 FastAPI backend analytical tools. Includes an offline rule fallback engine.
+- **Tool-grounded Conversational AI:** Gemini 2.5 Flash fetches factual telemetry directly via 8 FastAPI backend analytical tools. Includes an offline rule fallback engine.
 - **Modern Next.js Dashboard:** Built with Next.js 15, Tailwind CSS, Lucide icons, and Recharts line/scatter visualizers.
 
 ---
@@ -92,13 +108,15 @@ GridOps-AI/
 
 ---
 
-### Step 1: Launch FastAPI Backend
+### Step 1: Prepare model data and launch FastAPI backend
 
-Open a terminal and execute:
+The processed Parquet dataset is **generated locally** from the versioned source CSV; it is not committed to Git. From the repository root, execute:
 
 ```bash
+python -c "from pathlib import Path; import shutil; Path('backend/data').mkdir(parents=True, exist_ok=True); shutil.copyfile('test.csv/test.csv', 'backend/data/test.csv')"
 cd backend
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m app.ml.train
 python -m app.main
 ```
 
