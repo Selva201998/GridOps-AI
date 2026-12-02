@@ -47,6 +47,7 @@ def main() -> None:
         page.get_by_role("button", name="Inspect").first.click()
         expect(page.get_by_text("Observed Signals vs Historical Means")).to_be_visible(timeout=30000)
         capture("fig4_anomaly_details.png")
+        page.locator("div.fixed.inset-y-0.right-0").first.get_by_role("button").first.click()
 
         # Switch to AI assistant; its first screenshot shows the clean interface.
         page.get_by_role("button", name="AI Assistant", exact=True).first.click()
