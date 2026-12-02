@@ -5,7 +5,7 @@
 **Status:** Prototype • Non-Operational  
 **Date:** August 14, 2026  
 **Version:** 1.0.0  
-**Authors:** AI Solution Engineering Team (Inspired by grid operations organizations Use Cases)  
+**Authors:** AI Solution Engineering Team (Inspired by electricity grid operations use cases)  
 **Technology Stack:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, FastAPI, scikit-learn, joblib, Pydantic, Gemini 2.5 Flash  
 
 ---
@@ -188,7 +188,7 @@ $$\text{Operational Data} \longrightarrow \text{Data Quality Audit} \longrightar
 The following 10 figures depict actual high-resolution screenshots captured directly from the live running application (`http://localhost:3000`).
 
 ### Figure 1 — Main Dashboard Overview
-![Figure 1: Main Dashboard Overview](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig1_main_dashboard.png)
+![Figure 1: Main Dashboard Overview](figures/fig1_main_dashboard.png)
 
 - **Purpose:** Central operational workspace giving grid operators an instant high-level overview of network stability, active anomalies, and telemetry graphs.
 - **What the User Sees:** Four executive KPI cards at the top (Total Observations: 4,369, Active Anomalies: 28, Isolation Forest ROC-AUC: 0.8261, Active Model: Isolation Forest), sub-grid selector tabs (Grid 1, Grid 2, Grid 3), interactive time-series line chart, and recent anomaly log feed.
@@ -199,7 +199,7 @@ The following 10 figures depict actual high-resolution screenshots captured dire
 ---
 
 ### Figure 2 — Grid Telemetry Monitor
-![Figure 2: Grid Telemetry Monitor](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig2_telemetry_monitor.png)
+![Figure 2: Grid Telemetry Monitor](figures/fig2_telemetry_monitor.png)
 
 - **Purpose:** Dedicated time-series telemetry workspace for granular inspection of sub-grid electrical behavior.
 - **What the User Sees:** Sub-grid cards comparing Grid 1, Grid 2, and Grid 3 telemetry averages, paired with synchronized Recharts graphs for Load (MW), Network Loss (MW), and Temperature (°C).
@@ -210,7 +210,7 @@ The following 10 figures depict actual high-resolution screenshots captured dire
 ---
 
 ### Figure 3 — Anomaly Log Timeline
-![Figure 3: Anomaly Log Timeline](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig3_anomaly_timeline.png)
+![Figure 3: Anomaly Log Timeline](figures/fig3_anomaly_timeline.png)
 
 - **Purpose:** chronological log of all flagged operational anomalies across the grid network.
 - **What the User Sees:** Filterable table displaying Observation Timestamp, Sub-Grid Identifier, Calibrated Anomaly Score, Severity Badge (`HIGH` / `MEDIUM`), Key Feature Deviations, and an "Inspect" button.
@@ -221,7 +221,7 @@ The following 10 figures depict actual high-resolution screenshots captured dire
 ---
 
 ### Figure 4 — Anomaly Detail Inspection Drawer
-![Figure 4: Anomaly Detail Inspection Drawer](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig4_anomaly_details.png)
+![Figure 4: Anomaly Detail Inspection Drawer](figures/fig4_anomaly_details.png)
 
 - **Purpose:** Deep-dive analytical side-drawer for investigating specific flagged timestamps.
 - **What the User Sees:** Slide-over panel detailing exact timestamp telemetry (Load, Loss, Temp), raw Isolation Forest decision score, baseline comparison against monthly means, and an automated LLM commentary card.
@@ -232,7 +232,7 @@ The following 10 figures depict actual high-resolution screenshots captured dire
 ---
 
 ### Figure 5 — AI Grid Assistant Interface
-![Figure 5: AI Grid Assistant Interface](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig5_ai_assistant_interface.png)
+![Figure 5: AI Grid Assistant Interface](figures/fig5_ai_assistant_interface.png)
 
 - **Purpose:** Conversational interface enabling natural language interactions with the underlying grid database and ML models.
 - **What the User Sees:** Dark-mode chat UI with branding badge ("Gemini 2.5 Flash"), conversation history pane, quick prompt suggestion chips (*"Which grid has the most anomalies?"*, *"Compare Grid 1 and Grid 3"*), and user input text area.
@@ -243,7 +243,7 @@ The following 10 figures depict actual high-resolution screenshots captured dire
 ---
 
 ### Figure 6 — AI Grid Assistant Response & Backend Tool Evidence
-![Figure 6: AI Grid Assistant Response](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig6_ai_chat_response.png)
+![Figure 6: AI Grid Assistant Response](figures/fig6_ai_chat_response.png)
 
 - **Purpose:** Demonstrates grounded LLM reasoning backed by deterministic tool output.
 - **What the User Sees:** User prompt (*"Which grid has the most anomalies?"*), expandable tool invocation block (`get_grid_anomalies`), and formatted AI response containing exact count breakdowns per sub-grid.
@@ -254,7 +254,7 @@ The following 10 figures depict actual high-resolution screenshots captured dire
 ---
 
 ### Figure 7 — Model Evaluation & Benchmarking
-![Figure 7: Model Evaluation](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig7_model_evaluation.png)
+![Figure 7: Model Evaluation](figures/fig7_model_evaluation.png)
 
 - **Purpose:** MLOps governance dashboard evaluating model performance on chronological test data.
 - **What the User Sees:** Side-by-side metric comparison cards (Isolation Forest vs. XGBoost Baseline), Precision-Recall & ROC-AUC performance indicators, confusion matrices, and feature importance rankings.
@@ -265,7 +265,7 @@ The following 10 figures depict actual high-resolution screenshots captured dire
 ---
 
 ### Figure 8 — Data Quality Matrix
-![Figure 8: Data Quality Matrix](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig8_data_quality.png)
+![Figure 8: Data Quality Matrix](figures/fig8_data_quality.png)
 
 - **Purpose:** Data engineering audit tool reporting dataset health and pre-processing statistics.
 - **What the User Sees:** Dataset summary grid (4,369 rows, 39 columns, 703 total missing values across 251 rows), missing value distribution per feature, duplicate timestamp checks, and numerical feature min/max/mean statistics.
@@ -276,7 +276,7 @@ The following 10 figures depict actual high-resolution screenshots captured dire
 ---
 
 ### Figure 9 — Grid Analytics & Correlation
-![Figure 9: Grid Analytics](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig9_grid_analytics.png)
+![Figure 9: Grid Analytics](figures/fig9_grid_analytics.png)
 
 - **Purpose:** Advanced analytical view investigating grid loss ratios and inter-grid operational correlations.
 - **What the User Sees:** Sub-grid loss-to-load percentage cards, scatter plots showing load vs. loss relationships, and temporal loss distribution charts.
@@ -287,7 +287,7 @@ The following 10 figures depict actual high-resolution screenshots captured dire
 ---
 
 ### Figure 10 — About PoC & System Architecture Modal
-![Figure 10: About PoC & System Architecture Modal](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig10_about_architecture_modal.png)
+![Figure 10: About PoC & System Architecture Modal](figures/fig10_about_architecture_modal.png)
 
 - **Purpose:** In-app documentation overlay detailing system architecture, project scope, disclaimers, and future roadmap.
 - **What the User Sees:** Modal window presenting technical architecture overview, active disclaimer callouts, technology stack summary, and Phase 1 → Phase 3 evolution plan.
