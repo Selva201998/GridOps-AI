@@ -32,7 +32,6 @@ export const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
   const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    setLoading(true);
     fetchTimeSeries(selectedGrid, metric, limit)
       .then((pts) => {
         setData(pts);
@@ -185,7 +184,7 @@ export const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
                 dataKey={metric === "temp" ? "temperature" : metric}
                 stroke="#0066CC"
                 strokeWidth={2}
-                dot={(props: any) => {
+                dot={(props: { cx?: number; cy?: number; payload?: TimeSeriesPoint; index?: number }) => {
                   const { cx, cy, payload, index } = props;
                   if (!payload || !payload.is_anomaly || cx === undefined || cy === undefined) {
                     return <React.Fragment key={`dot-${index}`} />;

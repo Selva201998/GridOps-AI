@@ -36,7 +36,7 @@ export const DataQualityTab: React.FC = () => {
     { title: "Known Labelled Faults", val: quality.known_anomalies.toString(), sub: "Evaluation Ground Truth", icon: ShieldAlert }
   ];
 
-  const features = Object.entries(quality.feature_ranges || {}).map(([key, val]: [string, any]) => ({
+  const features = Object.entries(quality.feature_ranges || {}).map(([key, val]) => ({
     name: key,
     type: val.type || "float64",
     min: val.min !== undefined ? val.min : "N/A",

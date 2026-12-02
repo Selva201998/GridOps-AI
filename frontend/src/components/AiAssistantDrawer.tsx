@@ -7,7 +7,7 @@ import { sendChatMessage, ChatResponse } from "@/lib/api";
 interface MessageItem {
   role: "user" | "assistant";
   content: string;
-  toolCalls?: Array<{ tool_name: string; arguments: any; result_summary: string }>;
+  toolCalls?: Array<{ tool_name: string; arguments: Record<string, unknown>; result_summary: string }>;
   geminiUsed?: boolean;
 }
 
@@ -44,12 +44,6 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
     }
   }, [messages, isOpen]);
 
-  useEffect(() => {
-    if (isOpen && initialQuery) {
-      handleSend(initialQuery.text, initialQuery.grid, initialQuery.timestamp);
-    }
-  }, [isOpen, initialQuery]);
-
   const handleSend = async (text: string, gridContext?: string, timestampContext?: string) => {
     if (!text.trim()) return;
 
@@ -67,7 +61,7 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
         geminiUsed: res.gemini_used
       };
       setMessages((prev) => [...prev, assistantMsg]);
-    } catch (err) {
+    } catch {
       setMessages((prev) => [
         ...prev,
         {
@@ -79,6 +73,12 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (isOpen && initialQuery) {
+      handleSend(initialQuery.text, initialQuery.grid, initialQuery.timestamp);
+    }
+  }, [isOpen, initialQuery]);
 
   if (!isOpen) return null;
 

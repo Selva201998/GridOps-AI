@@ -16,7 +16,6 @@ export const AnomalyTimeline: React.FC<AnomalyTimelineProps> = ({ onSelectAnomal
   const [searchTerm, setSearchTerm] = useState<string>("");
 
   useEffect(() => {
-    setLoading(true);
     fetchAnomalies()
       .then((data) => {
         setAnomalies(data);

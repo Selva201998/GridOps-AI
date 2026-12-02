@@ -94,14 +94,14 @@ export interface DataQuality {
   known_anomalies: number;
   start_timestamp: string;
   end_timestamp: string;
-  feature_ranges: Record<string, any>;
+  feature_ranges: Record<string, { type?: string; min?: number; max?: number; mean?: number; missing_count?: number }>;
 }
 
 export interface ChatResponse {
   reply: string;
   tool_calls: Array<{
     tool_name: string;
-    arguments: Record<string, any>;
+    arguments: Record<string, unknown>;
     result_summary: string;
   }>;
   gemini_used: boolean;
