@@ -49,7 +49,7 @@ def main() -> None:
         capture("fig4_anomaly_details.png")
 
         # Switch to AI assistant; its first screenshot shows the clean interface.
-        page.get_by_role("button", name="AI Assistant", exact=True).click()
+        page.get_by_role("button", name="AI Assistant", exact=True).first.click()
         expect(page.get_by_text("Suggested Operational Queries")).to_be_visible()
         capture("fig5_ai_assistant_interface.png")
 
@@ -62,7 +62,7 @@ def main() -> None:
         capture("fig6_ai_chat_response.png")
 
         page.get_by_role("button", name="Model Evaluation", exact=True).click()
-        expect(page.get_by_text("Model Performance", exact=False).first).to_be_visible()
+        expect(page.get_by_text("Model Evaluation & Benchmark Matrix")).to_be_visible()
         capture("fig7_model_evaluation.png")
 
         page.get_by_role("button", name="Data Quality", exact=True).click()
