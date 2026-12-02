@@ -44,7 +44,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
         <div>
           <div className="flex items-center space-x-1.5">
-            <span className="font-extrabold text-white tracking-wider text-base">WGI</span>
+            <span className="font-extrabold text-white tracking-wider text-base">GridOps AI</span>
             <span className="text-xs font-light text-sky-400 tracking-widest uppercase">Grid AI</span>
           </div>
           <p className="text-[11px] text-slate-400 font-medium">Electricity Operations</p>

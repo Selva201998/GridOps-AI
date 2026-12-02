@@ -1,10 +1,10 @@
-# WGI AI Grid Operations Prototype
+# GridOps AI Prototype
 
 ## 1. Project Goal
 
 Build a polished, client-facing proof of concept for an **AI-powered Electricity Grid Operations & Anomaly Detection Assistant**.
 
-This prototype is being prepared as a demonstration for **WGI GmbH**, a German IT/technology company working in the energy sector and expanding its focus toward electricity-grid solutions.
+This prototype is being prepared as a demonstration for **grid operations organizations**, a German IT/technology company working in the energy sector and expanding its focus toward electricity-grid solutions.
 
 The goal is NOT to build a production grid-control system.
 
@@ -859,7 +859,7 @@ Feature count
 Date range
 ```
 
-This page is important because the WGI job explicitly emphasizes data validation and data quality.
+This page is important because the grid operations use case explicitly emphasizes data validation and data quality.
 
 ---
 
@@ -1056,7 +1056,7 @@ Add `.env` to `.gitignore`.
 Prefer a structure similar to:
 
 ```text
-wgi-grid-ai/
+gridops-ai/
 │
 ├── backend/
 │   ├── app/
@@ -1389,7 +1389,7 @@ After completing this analysis, show the findings and proposed ML approach befor
 
 # 45. Final Success Criteria
 
-The final application should allow me to demonstrate this scenario to a WGI interviewer:
+The final application should allow me to demonstrate this scenario to a technical interviewer:
 
 ### Step 1
 
@@ -1435,7 +1435,7 @@ Show the model evaluation metrics.
 
 ### Step 10
 
-Explain how this prototype could evolve into a real WGI client pilot using:
+Explain how this prototype could evolve into a real GridOps AI client pilot using:
 
 ```text
 SCADA

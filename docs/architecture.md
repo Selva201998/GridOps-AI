@@ -1,6 +1,6 @@
-# WGI AI Grid Operations Architecture Documentation
+# GridOps AI Architecture Documentation
 
-This document describes the technical architecture and design principles for the **AI Grid Operations PoC** designed for **WGI GmbH**.
+This document describes the technical architecture and design principles for the **AI Grid Operations PoC** designed for **independent grid-operations demonstration**.
 
 ---
 

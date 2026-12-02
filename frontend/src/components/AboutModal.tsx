@@ -21,7 +21,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
               WGI
             </div>
             <div>
-              <h3 className="text-base font-bold">WGI AI Grid Intelligence — Prototype Scope</h3>
+              <h3 className="text-base font-bold">GridOps AI Intelligence — Prototype Scope</h3>
               <p className="text-xs text-slate-300">Technical Roadmap & Solution Architecture</p>
             </div>
           </div>
@@ -42,7 +42,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
               <span>Project Purpose & Objectives</span>
             </h4>
             <p className="text-slate-600 leading-relaxed text-xs">
-              This proof-of-concept demonstrates how <strong>WGI GmbH</strong> combines operational energy time-series telemetry, machine learning anomaly detection, structured REST APIs, and tool-grounded natural language LLM interaction to optimize electricity grid operations.
+              This proof-of-concept demonstrates how <strong>GridOps AI</strong> combines operational energy time-series telemetry, machine learning anomaly detection, structured REST APIs, and tool-grounded natural language LLM interaction to optimize electricity grid operations.
             </p>
           </div>
 

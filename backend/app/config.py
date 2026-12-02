@@ -2,7 +2,7 @@ import os
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-    PROJECT_NAME: str = "WGI AI Grid Operations Prototype"
+    PROJECT_NAME: str = "GridOps AI Prototype"
     VERSION: str = "1.0.0"
     API_PREFIX: str = "/api"
     

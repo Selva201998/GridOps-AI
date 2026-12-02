@@ -20,7 +20,7 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({ initialQuery }
     {
       role: "assistant",
       content:
-        "Willkommen! I am your AI Grid Assistant for WGI. You can ask me natural language questions about grid loads, telemetry losses, anomaly distribution, model metrics, or specific timestamps.",
+        "Willkommen! I am your AI Grid Assistant for GridOps AI. You can ask me natural language questions about grid loads, telemetry losses, anomaly distribution, model metrics, or specific timestamps.",
       geminiUsed: false
     }
   ]);

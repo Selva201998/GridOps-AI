@@ -1,6 +1,6 @@
-# WGI AI Grid Operations & Anomaly Detection Intelligence
+# GridOps AI — Intelligent Grid Monitoring & Anomaly Detection
 
-An enterprise-grade **AI-Powered Electricity Grid Operations & Anomaly Detection Assistant** proof-of-concept created for **WGI GmbH**.
+An enterprise-grade **AI-Powered Electricity Grid Operations & Anomaly Detection Assistant** proof-of-concept created for **independent grid-operations demonstration**.
 
 This platform demonstrates how high-frequency energy time-series telemetry (grid load, line losses, ambient temperatures) can be validated, analyzed using unsupervised machine learning (**Isolation Forest**), exposed via structured REST APIs (**FastAPI**), and presented through an interactive B2B dashboard with grounded conversational AI (**Gemini 2.5 Flash**).
 
@@ -85,7 +85,7 @@ flowchart TD
 ## 📁 Repository Structure
 
 ```text
-WGI_Prototype/
+GridOps-AI/
 │
 ├── backend/
 │   ├── app/

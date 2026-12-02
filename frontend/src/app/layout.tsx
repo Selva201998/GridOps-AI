@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "WGI AI Grid Operations & Anomaly Detection Assistant",
+  title: "GridOps AI — Grid Monitoring & Anomaly Detection",
   description: "B2B Energy Grid Operations Intelligence Dashboard and Anomaly Detection Assistant powered by Machine Learning and Gemini LLM.",
 };
 

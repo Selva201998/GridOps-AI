@@ -21,7 +21,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
-    description="WGI AI Grid Operations & Anomaly Detection Assistant API",
+    description="GridOps AI — Grid Monitoring & Anomaly Detection API",
     lifespan=lifespan
 )
 

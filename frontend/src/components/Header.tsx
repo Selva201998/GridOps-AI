@@ -21,7 +21,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenC
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="font-bold text-slate-100 text-lg tracking-tight">WGI AI Grid Operations</span>
+                <span className="font-bold text-slate-100 text-lg tracking-tight">GridOps AI</span>
                 <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-cyan-950 text-cyan-400 border border-cyan-800">
                   PoC Assistant
                 </span>
