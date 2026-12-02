@@ -6,47 +6,11 @@ This platform demonstrates how high-frequency energy time-series telemetry (grid
 
 ---
 
-## 📸 Product Demonstration & UI Gallery
+## Product demonstration
 
-### 1. Executive Operations Dashboard
-The main dashboard provides grid operators with real-time KPI metrics, active anomaly counts, interactive sub-grid selection tabs, and synchronized time-series charts.
+The application includes an operations dashboard, grid telemetry monitoring, anomaly timeline, AI assistant, model evaluation and data-quality views.
 
-![Main Dashboard Overview](docs/figures/fig1_main_dashboard.png)
-
----
-
-### 2. Grid Telemetry Monitor
-Inspect hourly electrical load ($MW$), line loss ($MW$), and ambient temperature ($^\circ C$) curves across Sub-Grid 1, Sub-Grid 2, and Sub-Grid 3.
-
-![Grid Telemetry Monitor](docs/figures/fig2_telemetry_monitor.png)
-
----
-
-### 3. Anomaly Detail Inspection Drawer
-Click on any flagged anomaly observation to open a deep-dive drawer detailing feature Z-scores, monthly baselines, raw measurements, and automated LLM commentary.
-
-![Anomaly Detail Drawer](docs/figures/fig4_anomaly_details.png)
-
----
-
-### 4. AI Grid Assistant (Grounded Tool Calling)
-Interact with grid telemetry using natural language (e.g., *"Which grid has the most anomalies?"* or *"Why was Grid 2 flagged?"*). Answers are generated via deterministic tool calls with zero hallucinations.
-
-![AI Grid Assistant Response](docs/figures/fig6_ai_chat_response.png)
-
----
-
-### 5. Model Evaluation & MLOps Governance
-Compare unsupervised Isolation Forest performance against supervised XGBoost baselines on chronological out-of-sample test data.
-
-![Model Evaluation](docs/figures/fig7_model_evaluation.png)
-
----
-
-### 6. Data Quality & Validation Audit
-Programmatically inspect dataset completeness, missing value distributions (703 missing cells across 251 rows), and feature range statistics across 4,369 hourly records.
-
-![Data Quality Matrix](docs/figures/fig8_data_quality.png)
+**Screenshots are temporarily withheld from this README** because older captures contain the previous WGI brand. Fresh GridOps AI screenshots can be captured using [the rebranding guide](docs/REBRANDING.md). They will be restored after visual review.
 
 ---
 

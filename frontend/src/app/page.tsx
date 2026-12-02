@@ -135,7 +135,7 @@ export default function Home() {
         <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500 mt-auto">
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
             <p className="font-medium text-slate-600">
-              GridOps AI AI Grid Operations Intelligence Prototype • Technical Proof of Concept
+              GridOps AI — Grid Operations Intelligence Prototype • Technical Proof of Concept
             </p>
             <p className="text-slate-400">
               Isolation Forest ML Anomaly Scoring • FastAPI Tools • Gemini 2.5 Flash

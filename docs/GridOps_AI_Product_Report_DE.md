@@ -5,7 +5,7 @@
 **Status:** Prototyp • Nicht-Operational  
 **Datum:** 14. August 2026  
 **Version:** 1.0.0  
-**Autoren:** AI Solution Engineering Team (Inspiriert von Anwendungsfällen der grid operations organizations)  
+**Autoren:** AI Solution Engineering Team (Inspiriert von Anwendungsfällen aus dem Stromnetzbetrieb)  
 **Technologie-Stack:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, FastAPI, scikit-learn, joblib, Pydantic, Gemini 2.5 Flash  
 
 ---
@@ -178,7 +178,7 @@ $$\text{Telemetriedaten} \longrightarrow \text{Datenqualitätsprüfung} \longrig
 Die folgenden 10 Abbildungen zeigen hochauflösende Screenshots, die direkt aus der laufenden Anwendung (`http://localhost:3000`) erfasst wurden.
 
 ### Abbildung 1 — Haupt-Dashboard Überblick
-![Abbildung 1: Haupt-Dashboard Überblick](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig1_main_dashboard.png)
+![Abbildung 1: Haupt-Dashboard Überblick](figures/fig1_main_dashboard.png)
 
 - **Zweck:** Zentraler Arbeitsbereich für Netzbetreiber mit Kennzahlen, Teilnetz-Tabs und Zeitreihen-Diagramm.
 - **Sichtbare Elemente:** Executive KPI-Karten (Beobachtungen: 4.369, Anomalien: 28, ROC-AUC: 0,8261, Modell: Isolation Forest), Teilnetz-Tabs, Recharts-Zeitreihengraph mit roten Anomaliepunkten und Anomalie-Feed.
@@ -189,7 +189,7 @@ Die folgenden 10 Abbildungen zeigen hochauflösende Screenshots, die direkt aus 
 ---
 
 ### Abbildung 2 — Netz-Telemetrie-Monitor
-![Abbildung 2: Netz-Telemetrie-Monitor](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig2_telemetry_monitor.png)
+![Abbildung 2: Netz-Telemetrie-Monitor](figures/fig2_telemetry_monitor.png)
 
 - **Zweck:** Spezialisierter Bereich zur detaillierten Betrachtung stündlicher Last-, Verlust- und Temperaturverläufe.
 - **Sichtbare Elemente:** Teilnetz-Vergleichskarten sowie synchrone Kurven für Last (MW), Verlust (MW) und Temperatur (°C).
@@ -200,7 +200,7 @@ Die folgenden 10 Abbildungen zeigen hochauflösende Screenshots, die direkt aus 
 ---
 
 ### Abbildung 3 — Anomalie-Zeitleiste
-![Abbildung 3: Anomalie-Zeitleiste](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig3_anomaly_timeline.png)
+![Abbildung 3: Anomalie-Zeitleiste](figures/fig3_anomaly_timeline.png)
 
 - **Zweck:** Chronologisches Protokoll aller erkannten Netzanomalien.
 - **Sichtbare Elemente:** Filterbare Tabelle mit Zeitstempel, Teilnetz-ID, kalibriertem Anomaliewert, Schweregrad-Badge (`HIGH` / `MEDIUM`) und Inspektions-Button.
@@ -211,7 +211,7 @@ Die folgenden 10 Abbildungen zeigen hochauflösende Screenshots, die direkt aus 
 ---
 
 ### Abbildung 4 — Anomalie-Detail-Drawer
-![Abbildung 4: Anomalie-Detail-Drawer](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig4_anomaly_details.png)
+![Abbildung 4: Anomalie-Detail-Drawer](figures/fig4_anomaly_details.png)
 
 - **Zweck:** Detaillierte Einzelfallprüfung eines ausgewählten Zeitstempels.
 - **Sichtbare Elemente:** Slide-Over-Panel mit Rohwerten (Last, Verlust, Temp), Modell-Score, Abweichungen vom Monatsmittel und KI-Erläuterung.
@@ -222,7 +222,7 @@ Die folgenden 10 Abbildungen zeigen hochauflösende Screenshots, die direkt aus 
 ---
 
 ### Abbildung 5 — KI-Grid-Assistant Benutzeroberfläche
-![Abbildung 5: KI-Grid-Assistant Benutzeroberfläche](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig5_ai_assistant_interface.png)
+![Abbildung 5: KI-Grid-Assistant Benutzeroberfläche](figures/fig5_ai_assistant_interface.png)
 
 - **Zweck:** Sprachbasierte Interaktion mit der Netzdatenbank und den ML-Modellen.
 - **Sichtbare Elemente:** Dark-Mode-Chatfenster mit Gemini 2.5 Flash Badge, Vorgeschlagene Beispielfragen und Eingabefeld.
@@ -233,7 +233,7 @@ Die folgenden 10 Abbildungen zeigen hochauflösende Screenshots, die direkt aus 
 ---
 
 ### Abbildung 6 — KI-Antwort & Backend-Evidenz
-![Abbildung 6: KI-Antwort & Backend-Evidenz](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig6_ai_chat_response.png)
+![Abbildung 6: KI-Antwort & Backend-Evidenz](figures/fig6_ai_chat_response.png)
 
 - **Zweck:** Nachweis der faktenbasierten KI-Antwortgenerierung durch Werkzeugaufrufe.
 - **Sichtbare Elemente:** Nutzereingabe (*"Welches Teilnetz hat die meisten Anomalien?"*), ausklappbarer Aufrufblock (`get_grid_anomalies`) und formatierte Antwort.
@@ -244,7 +244,7 @@ Die folgenden 10 Abbildungen zeigen hochauflösende Screenshots, die direkt aus 
 ---
 
 ### Abbildung 7 — Modell-Evaluierung & Benchmarking
-![Abbildung 7: Modell-Evaluierung](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig7_model_evaluation.png)
+![Abbildung 7: Modell-Evaluierung](figures/fig7_model_evaluation.png)
 
 - **Zweck:** MLOps-Dashboard zur Bewertung der ML-Performanz auf Out-of-Sample-Testdaten.
 - **Sichtbare Elemente:** Vergleichskarten (Isolation Forest vs. XGBoost), Precision-Recall- & ROC-AUC-Indikatoren sowie Konfusionsmatrizen.
@@ -255,7 +255,7 @@ Die folgenden 10 Abbildungen zeigen hochauflösende Screenshots, die direkt aus 
 ---
 
 ### Abbildung 8 — Datenqualitäts-Matrix
-![Abbildung 8: Datenqualitäts-Matrix](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig8_data_quality.png)
+![Abbildung 8: Datenqualitäts-Matrix](figures/fig8_data_quality.png)
 
 - **Zweck:** Data-Engineering-Audit zur Überwachung von Datenkonsistenz und Fehlwerten.
 - **Sichtbare Elemente:** Übersichtsraster (4.369 Zeilen, 39 Spalten, 703 fehlende Werte), Verteilung pro Merkmal und Bereichsstatistiken.
@@ -266,7 +266,7 @@ Die folgenden 10 Abbildungen zeigen hochauflösende Screenshots, die direkt aus 
 ---
 
 ### Abbildung 9 — Netz-Analytik & Verlustquoten
-![Abbildung 9: Netz-Analytik](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig9_grid_analytics.png)
+![Abbildung 9: Netz-Analytik](figures/fig9_grid_analytics.png)
 
 - **Zweck:** Weitergehende Analyse von Verlust-Last-Verhältnissen und Teilnetzkorrelationen.
 - **Sichtbare Elemente:** Quoten-Karten ($\frac{Verlust}{Last}$), Streudiagramme und zeitliche Verlustverteilungen.
@@ -277,7 +277,7 @@ Die folgenden 10 Abbildungen zeigen hochauflösende Screenshots, die direkt aus 
 ---
 
 ### Abbildung 10 — About PoC & Systemarchitektur-Modal
-![Abbildung 10: About PoC & Systemarchitektur-Modal](file:///C:/Users/selva/.gemini/antigravity-ide/brain/06f879b9-46d4-4217-9a16-dd0ade63e5eb/figures/fig10_about_architecture_modal.png)
+![Abbildung 10: About PoC & Systemarchitektur-Modal](figures/fig10_about_architecture_modal.png)
 
 - **Zweck:** In-App-Dokumentation zu Systemarchitektur, Rahmenbedingungen und Roadmap.
 - **Sichtbare Elemente:** Modal-Fenster mit Technologie-Übersicht, Disclaimer-Hinweisen und Phase 1 bis Phase 3 Roadmap.
