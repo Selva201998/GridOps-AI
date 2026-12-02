@@ -54,8 +54,8 @@ Programmatically inspect dataset completeness, missing value distributions (703 
 
 Comprehensive 25-page technical and product reports complete with architecture diagrams, data pipelines, ML mathematical foundations, and demo scripts are available in the repository:
 
-- 🇬🇧 **English Product Report (PDF):** [`docs/WGI_AI_Grid_Operations_Product_Report.pdf`](docs/WGI_AI_Grid_Operations_Product_Report.pdf) | [`Markdown`](docs/WGI_AI_Grid_Operations_Product_Report.md)
-- 🇩🇪 **German Product Report (PDF):** [`docs/WGI_AI_Grid_Operations_Product_Report_DE.pdf`](docs/WGI_AI_Grid_Operations_Product_Report_DE.pdf) | [`Markdown`](docs/WGI_AI_Grid_Operations_Product_Report_DE.md)
+- 🇬🇧 **English Product Report (PDF):** [`docs/GridOps_AI_Product_Report.pdf`](docs/GridOps_AI_Product_Report.pdf) | [`Markdown`](docs/GridOps_AI_Product_Report.md)
+- 🇩🇪 **German Product Report (PDF):** [`docs/GridOps_AI_Product_Report_DE.pdf`](docs/GridOps_AI_Product_Report_DE.pdf) | [`Markdown`](docs/GridOps_AI_Product_Report_DE.md)
 
 ---
 
@@ -109,8 +109,8 @@ GridOps-AI/
 │
 ├── docs/
 │   ├── figures/          # High-resolution PNG UI screenshots
-│   ├── WGI_AI_Grid_Operations_Product_Report.pdf     # English Executive PDF Report
-│   ├── WGI_AI_Grid_Operations_Product_Report_DE.pdf  # German Executive PDF Report
+│   ├── GridOps_AI_Product_Report.pdf     # English Executive PDF Report
+│   ├── GridOps_AI_Product_Report_DE.pdf  # German Executive PDF Report
 │   └── architecture.md   # System architecture & production roadmap
 │
 ├── .env.example
