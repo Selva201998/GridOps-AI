@@ -7,7 +7,7 @@ import { sendChatMessage, ChatResponse } from "@/lib/api";
 interface MessageItem {
   role: "user" | "assistant";
   content: string;
-  toolCalls?: Array<{ tool_name: string; arguments: any; result_summary: string }>;
+  toolCalls?: Array<{ tool_name: string; arguments: Record<string, unknown>; result_summary: string }>;
   geminiUsed?: boolean;
 }
 
@@ -38,12 +38,6 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({ initialQuery }
     scrollToBottom();
   }, [messages]);
 
-  useEffect(() => {
-    if (initialQuery && initialQuery.text) {
-      handleSend(initialQuery.text, initialQuery.grid, initialQuery.timestamp);
-    }
-  }, [initialQuery]);
-
   const handleSend = async (text: string, gridContext?: string, timestampContext?: string) => {
     if (!text.trim()) return;
 
@@ -65,7 +59,7 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({ initialQuery }
       if (res.tool_calls && res.tool_calls.length > 0) {
         setLastToolSummary(`${res.tool_calls[0].tool_name}(): ${res.tool_calls[0].result_summary}`);
       }
-    } catch (err) {
+    } catch {
       setMessages((prev) => [
         ...prev,
         {
@@ -73,10 +67,16 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({ initialQuery }
           content: "Unable to retrieve grid data. Please verify that the backend API server is running on http://localhost:8000."
         }
       ]);
-    } fontFinally: {
+    } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (initialQuery && initialQuery.text) {
+      Promise.resolve().then(() => handleSend(initialQuery.text, initialQuery.grid, initialQuery.timestamp));
+    }
+  }, [initialQuery]);
 
   const sampleQuestions = [
     "Which grid has the most anomalies?",

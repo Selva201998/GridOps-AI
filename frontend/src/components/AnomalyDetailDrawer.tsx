@@ -20,7 +20,6 @@ export const AnomalyDetailDrawer: React.FC<AnomalyDetailDrawerProps> = ({
 
   useEffect(() => {
     if (timestamp) {
-      setLoading(true);
       fetchAnomalyDetails(timestamp)
         .then((res) => {
           setDetail(res);
@@ -30,8 +29,6 @@ export const AnomalyDetailDrawer: React.FC<AnomalyDetailDrawerProps> = ({
           console.error("Fetch detail error:", err);
           setLoading(false);
         });
-    } else {
-      setDetail(null);
     }
   }, [timestamp]);
 
